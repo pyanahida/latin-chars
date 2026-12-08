@@ -11,10 +11,18 @@ select {
     display: block;
 }
 
-button {
+button.large {
     width: 100%;
     height: 10%;
     display: block;
+}
+
+button.block {
+    width: 25%;
+    height: 10%;
+    /*aspect-ratio: 1 / 1;*/
+    display: block;
+    margin-left: auto;
 }
 
 #show {
@@ -38,23 +46,30 @@ button {
     <option value="3">Circumflex (^)</option>
     <option value="4">Tilde (~)</option>
     <option value="5">Diaeresis (&#xa8;)</option>
+    <option value="6">Cedilla (&#xb8;)</option>
+    <option value="7">Stroke (/)</option>
 </select>
 <select id="case">
     <option value="l" selected>Lower</option>
     <option value="u">Upper</option>
 </select>
-<button id="generate">Generate</button>
+<button class="large" id="generate">Generate</button>
 <p id="show"></p>
+<button class="block" id="copy">copy</button>
 
 <script type="module">
 import { doms } from "./const.js";
+import { copyText } from "./func.js";
 
 // Import chars table
 const charsRes = await fetch('./chars.json');
 const chars = await charsRes.json();
 
+// Global var
+let result = "";
+
 // Add chars
-for (const i of "abcdefghijklmnopqrstuvwxyz\u00e6\u00fe\u00df") {
+for (const i of "abcdefghijklmnopqrstuvwxyz\u00e6\u00fe\u00df\u00f0") {
     doms.base.add(new Option(i, i));
 }
 
@@ -81,11 +96,16 @@ doms.generate.addEventListener("click", () => {
         trueVal = (cs === "l") ? val : `*${val}`;
     }
     // According to the mapping table, the results are found
-    let result = chars[trueVal][ex];
+    result = chars[trueVal][ex];
     // No results
     if (result === undefined) result = "Not found this char";
     // Show result
     doms.show.textContent = result;
+});
+
+doms.copy.addEventListener("click", async () => {
+    if (result === "") return;
+    copyText(result);
 });
 </script>
 </body>
