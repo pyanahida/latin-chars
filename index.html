@@ -9,15 +9,42 @@
 </style>
 </head>
 <body>
+
 <select id="base">
     <option value="-" disabled selected>Select a base char</option>
 </select>
+<select id="extend">
+    <option value="-" disabled selected>Select a extender</option>
+    <option value="0">No extender</option>
+</select>
+<button id="generate">Generate</button>
+<p id="show"></p>
+
 <script type="module">
 import { doms } from "./const.js";
 
+// Import chars table
+const charsRes = await fetch('./chars.json');
+const chars = await charsRes.json();
+
+// Add chars
 for (const i of "abcdefghijklmnopqrstuvwxyz") {
     doms.base.add(new Option(i, i));
 }
+
+doms.generate.addEventListener("click", () => {
+    const val = doms.base.value;
+    const ex = doms.extend.value;
+    
+    // No selected
+    if (val === "-" || ex === "-") {
+        alert("Please select a base char or extender!");
+        return;
+    }
+    
+    // find
+    doms.show.textContent = chars[val][ex];
+});
 </script>
 </body>
 </html>

@@ -2,7 +2,7 @@ function generateDoms() {
     let result = {};
     
     for (const i of [
-        "base"
+        "base", "show", "generate", "extend"
     ]) {
         result[i] =document.getElementById(i);
     }
