@@ -16,6 +16,11 @@
 <select id="extend">
     <option value="-" disabled selected>Select a extender</option>
     <option value="0">No extender</option>
+    <option value="1">Grave (`)</option>
+</select>
+<select id="case">
+    <option value="l" selected>Lower</option>
+    <option value="u">Upper</option>
 </select>
 <button id="generate">Generate</button>
 <p id="show"></p>
@@ -35,6 +40,7 @@ for (const i of "abcdefghijklmnopqrstuvwxyz") {
 doms.generate.addEventListener("click", () => {
     const val = doms.base.value;
     const ex = doms.extend.value;
+    const cs = doms.case.value;
     
     // No selected
     if (val === "-" || ex === "-") {
@@ -43,7 +49,12 @@ doms.generate.addEventListener("click", () => {
     }
     
     // find
-    doms.show.textContent = chars[val][ex];
+    const trueVal = (cs === "l") ? val : (String.fromCharCode(val.charCodeAt(0) - 0x20));
+    let result = chars[trueVal][ex];
+    // No
+    if (result === undefined) result = "Not found this char";
+    // Show
+    doms.show.textContent = result;
 });
 </script>
 </body>
