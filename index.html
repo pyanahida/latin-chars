@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latin Extend Chars Generator</title>
+<style>
+
+</style>
+</head>
+<body>
+<select id="base">
+    <option value="-" disabled selected>Select a base char</option>
+</select>
+<script type="module">
+import { doms } from "./const.js";
+
+for (const i of "abcdefghijklmnopqrstuvwxyz") {
+    doms.base.add(new Option(i, i));
+}
+</script>
+</body>
+</html>
