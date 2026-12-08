@@ -16,6 +16,12 @@ button {
     height: 10%;
     display: block;
 }
+
+#show {
+    font-size: 24px;
+    font-family: monospace;
+    overflow-x: auto;
+}
 </style>
 </head>
 <body>
@@ -30,6 +36,8 @@ button {
     <option value="1">Grave (`)</option>
     <option value="2">Acute (&#xb4;)</option>
     <option value="3">Circumflex (^)</option>
+    <option value="4">Tilde (~)</option>
+    <option value="5">Diaeresis (&#xa8;)</option>
 </select>
 <select id="case">
     <option value="l" selected>Lower</option>
@@ -46,7 +54,7 @@ const charsRes = await fetch('./chars.json');
 const chars = await charsRes.json();
 
 // Add chars
-for (const i of "abcdefghijklmnopqrstuvwxyz\u00e6") {
+for (const i of "abcdefghijklmnopqrstuvwxyz\u00e6\u00fe\u00df") {
     doms.base.add(new Option(i, i));
 }
 
@@ -62,11 +70,21 @@ doms.generate.addEventListener("click", () => {
     }
     
     // find
-    const trueVal = (cs === "l") ? val : (String.fromCharCode(val.charCodeAt(0) - 0x20));
+    const cd = val.charCodeAt(0);
+    let trueVal;
+    // Compatible with older versions, write directly in uppercase
+    if (cd >= 0x61 && cd <= 0x7a) {
+        trueVal = (cs === "l") ? val : (String.fromCharCode(val.charCodeAt(0) - 0x20));
+    }
+    // Special compatibility notation for the new version
+    else {
+        trueVal = (cs === "l") ? val : `*${val}`;
+    }
+    // According to the mapping table, the results are found
     let result = chars[trueVal][ex];
-    // No
+    // No results
     if (result === undefined) result = "Not found this char";
-    // Show
+    // Show result
     doms.show.textContent = result;
 });
 </script>
